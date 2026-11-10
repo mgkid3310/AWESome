@@ -126,7 +126,7 @@ private _getExternalFuel = (_configData select 3) param [1, ""];
 private _setExternalFuel = (_configData select 3) param [2, ""];
 
 // check for ammo on pylons
-private ["_magazineClass", "_ammoClass", "_massFull", "_countFull", "_massMagazine", "_airFriction", "_sideAirFriction"];
+private ["_magazineClass", "_ammoClass", "_massFull", "_countNow", "_countFull", "_massMagazine", "_airFriction", "_sideAirFriction", "_coefMagazine"];
 private _massPylon = 0;
 private _pylonDragCoef2 = [0, 0, 0];
 {
@@ -136,7 +136,11 @@ private _pylonDragCoef2 = [0, 0, 0];
 	_massFull = getNumber (_magazineClass >> "mass");
 	_countNow = _vehicle ammoOnPylon (_forEachIndex + 1);
 	_countFull = 1 max getNumber (_magazineClass >> "count");
-	_massMagazine = _massFull * _countNow / _countFull;;
+
+	if !(_countNow isEqualType 0) then {_countNow = 0};
+	if (_countNow < 0) then {_countNow = _countFull};
+
+	_massMagazine = _massFull * _countNow / _countFull;
 	_massPylon = _massPylon + _massMagazine;
 
 	_airFriction = 0 max getNumber (_ammoClass >> "airFriction");
